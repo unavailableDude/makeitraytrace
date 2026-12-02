@@ -25,7 +25,7 @@ namespace MIRT {
 Color4 ComputeLighting(const RayHit& rayHit, const PointLight& light, const Vec4& viewDir);
 
 
-Renderer::Renderer(uint16_t width = 480, uint16_t height = 320)
+Renderer::Renderer(uint16_t width, uint16_t height)
     : _width(width),
       _height(height),
       _aspectRatio(float(width) / float(height)),

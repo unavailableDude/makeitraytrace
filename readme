@@ -15,3 +15,21 @@ make
 4- you might have to copy the SDL2.dll from \lib\SDL2\i686-w64-mingw32\bin
 
 4- enjoy!
+
+how to build on macOS:
+1- install the tools (once):
+xcode-select --install
+brew install cmake sdl2
+
+2- download the ImGui submodule (once, from the project folder):
+git submodule update --init --recursive
+
+3- configure and build:
+cmake -S . -B build --fresh
+cmake --build build
+
+4- run the tests (from the build folder):
+cd build && ctest --output-on-failure
+
+note: the renderer (./raytracer) uses OpenGL 4.3 compute shaders, which macOS does not
+support (it stops at OpenGL 4.1). it builds on macOS but only renders on Windows/Linux.

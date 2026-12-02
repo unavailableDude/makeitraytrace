@@ -16,7 +16,28 @@ public:
 	    : _width(w),
 	      _height(h),
 	      _hasPreparedArray(false),
+	      _pixelArray(nullptr),
 	      _pixels(w * h, Color4(0.0f, 0.0f, 0.0f, 1.0f)) {}
+
+	// copies get their own pixel array (built on demand), so two canvases never delete the same memory
+	Canvas(const Canvas& other)
+	    : _width(other._width),
+	      _height(other._height),
+	      _hasPreparedArray(false),
+	      _pixelArray(nullptr),
+	      _pixels(other._pixels) {}
+
+	Canvas& operator=(const Canvas& other) {
+		if(this != &other) {
+			delete[] _pixelArray;
+			_pixelArray = nullptr;
+			_hasPreparedArray = false;
+			_width = other._width;
+			_height = other._height;
+			_pixels = other._pixels;
+		}
+		return *this;
+	}
 
 	~Canvas();
 

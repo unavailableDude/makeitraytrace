@@ -2,7 +2,7 @@
 #include <vector>
 #include <cstdint>
 
-#include "../include/SDL2/SDL.h"
+#include "SDL.h"
 #include "../include/glm/glm.hpp"
 #include "../lib/imgui/imgui.h"
 #include "../lib/imgui/backends/imgui_impl_sdl2.h"
